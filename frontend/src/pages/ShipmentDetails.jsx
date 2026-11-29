@@ -534,7 +534,7 @@ function ShipmentDetails() {
                   import.meta.env.VITE_API_URL?.replace(
                     "/api",
                     ""
-                  ) || "http://localhost:5000"
+                  ) || "https://delivery-management-system-qpjm.onrender.com"
                 }/${shipment.podImage.replace(
                   /^\/+/,
                   ""
@@ -553,7 +553,7 @@ function ShipmentDetails() {
                 import.meta.env.VITE_API_URL?.replace(
                   "/api",
                   ""
-                ) || "http://localhost:5000"
+                ) || "https://delivery-management-system-qpjm.onrender.com"
               }/${shipment.podImage.replace(
                 /^\/+/,
                 ""
