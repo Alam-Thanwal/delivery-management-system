@@ -1,6 +1,8 @@
 const Shipment = require("../models/Shipment");
 const User = require("../models/User");
 const recordShipmentHistory = require("../utils/recordShipmentHistory");
+// const recordShipmentHistory = require("../utils/recordShipmentHistory");
+const createNotification = require("../utils/notificationHelper");
 
 const createShipment = async (req, res) => {
   try {
@@ -64,12 +66,12 @@ const createShipment = async (req, res) => {
     });
 
     // Save initial shipment history
-await recordShipmentHistory(
-  shipment,
-  "CREATED",
-  "Shipment created successfully",
-  req.user.userId
-);
+    await recordShipmentHistory(
+      shipment,
+      "CREATED",
+      "Shipment created successfully",
+      req.user.userId
+    );
     res.status(201).json({
       message: "Shipment created successfully",
       shipment,
@@ -250,11 +252,22 @@ const updateShipmentStatus = async (req, res) => {
 
     await shipment.save();
     await recordShipmentHistory(
-  shipment,
-  status,
-  remarks || `Status changed to ${status}`,
-  req.user.userId
-);
+      shipment,
+      status,
+      remarks || `Status changed to ${status}`,
+      req.user.userId
+    );
+    // Notify assigned delivery rider
+if (shipment.assignedRider) {
+  await createNotification({
+    recipient: shipment.assignedRider,
+    recipientRole: "delivery",
+    title: "Shipment Status Updated",
+    message: `Shipment ${shipment.awbNumber} status changed to ${status}.`,
+    type: status === "DELIVERED" ? "success" : "shipment_update",
+    shipment: shipment._id,
+  });
+}
 
     res.status(200).json({
       message: "Shipment status updated successfully",
@@ -304,12 +317,23 @@ const assignRider = async (req, res) => {
     shipment.status = "ASSIGNED";
 
     await shipment.save();
+
     await recordShipmentHistory(
-  shipment,
-  "ASSIGNED",
-  "Rider assigned successfully",
-  req.user.userId
-);
+      shipment,
+      "ASSIGNED",
+      "Rider assigned successfully",
+      req.user.userId
+    );
+
+    // Notify delivery rider
+    await createNotification({
+      recipient: rider._id,
+      recipientRole: "delivery",
+      title: "New Shipment Assigned",
+      message: `Shipment ${shipment.awbNumber} has been assigned to you.`,
+      type: "assignment",
+      shipment: shipment._id,
+    });
 
     await shipment.populate("assignedRider", "name email");
 
@@ -425,17 +449,32 @@ const updateDeliveryStatus = async (req, res) => {
 
     await shipment.save();
     await recordShipmentHistory(
-  shipment,
-  status,
-  remarks || `Delivery status changed to ${status}`,
-  req.user.userId
-);
+      shipment,
+      status,
+      remarks || `Delivery status changed to ${status}`,
+      req.user.userId
+    );
+    // Notify admin
+    const admin = await User.findOne({
+      role: "admin",
+    });
+
+    if (admin) {
+      await createNotification({
+        recipient: admin._id,
+        recipientRole: "admin",
+        title: "Shipment Status Updated",
+        message: `Shipment ${shipment.awbNumber} status changed to ${status}.`,
+        type: status === "DELIVERED" ? "success" : "delivery_update",
+        shipment: shipment._id,
+      });
+    }
 
     res.status(200).json({
       message: "Delivery status updated successfully",
       shipment,
     });
-    
+
   } catch (error) {
     console.error("Update delivery status error:", error.message);
 
@@ -483,6 +522,21 @@ const uploadPOD = async (req, res) => {
     shipment.podImage = req.file.path;
 
     await shipment.save();
+    // Notify admin
+const admin = await User.findOne({
+  role: "admin",
+});
+
+if (admin) {
+  await createNotification({
+    recipient: admin._id,
+    recipientRole: "admin",
+    title: "POD Uploaded",
+    message: `POD has been uploaded for shipment ${shipment.awbNumber}.`,
+    type: "pod",
+    shipment: shipment._id,
+  });
+}
 
     res.status(200).json({
       message: "POD uploaded successfully",
@@ -559,6 +613,21 @@ const collectCOD = async (req, res) => {
     shipment.codCollectedBy = req.user.userId;
 
     await shipment.save();
+    // Notify admin
+const admin = await User.findOne({
+  role: "admin",
+});
+
+if (admin) {
+  await createNotification({
+    recipient: admin._id,
+    recipientRole: "admin",
+    title: "COD Collected",
+    message: `₹${shipment.codCollectedAmount} COD collected for shipment ${shipment.awbNumber}.`,
+    type: "cod",
+    shipment: shipment._id,
+  });
+}
 
     await shipment.populate("codCollectedBy", "name email");
 
@@ -609,14 +678,14 @@ const getCODSummary = async (req, res) => {
           },
 
           totalPendingAmount: {
-  $sum: {
-    $cond: [
-      { $ne: ["$codCollected", true] },
-      "$codAmount",
-      0,
-    ],
-  },
-},
+            $sum: {
+              $cond: [
+                { $ne: ["$codCollected", true] },
+                "$codAmount",
+                0,
+              ],
+            },
+          },
         },
       },
     ]);

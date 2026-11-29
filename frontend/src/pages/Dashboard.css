@@ -1,0 +1,390 @@
+
+.dashboard-page {
+  width: 100%;
+}
+
+/* =========================
+   Dashboard Welcome
+========================= */
+
+.dashboard-welcome {
+  margin-bottom: 24px;
+}
+
+.dashboard-welcome h1 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.dashboard-welcome p {
+  margin: 8px 0 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* =========================
+   OLD / ADMIN STATS
+========================= */
+
+.stats-grid,
+.dashboard-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.stat-card,
+.dashboard-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.stat-icon,
+.dashboard-stat-icon {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.stat-icon.blue {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.stat-icon.orange {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.stat-icon.green {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.stat-icon.red {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.stat-icon.purple {
+  background: #f3e8ff;
+  color: #9333ea;
+}
+
+.stat-info,
+.dashboard-stat-card > div:last-child {
+  min-width: 0;
+}
+
+.stat-info p,
+.dashboard-stat-card p {
+  margin: 0 0 5px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.stat-info h2,
+.dashboard-stat-card h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+/* =========================
+   Dashboard Placeholder
+========================= */
+
+.dashboard-placeholder {
+  min-height: 240px;
+  margin-top: 24px;
+  padding: 30px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #64748b;
+  box-sizing: border-box;
+}
+
+.dashboard-placeholder h3 {
+  margin: 14px 0 6px;
+  color: #334155;
+}
+
+.dashboard-placeholder p {
+  margin: 0;
+  font-size: 14px;
+}
+
+/* =========================
+   Loading / Error / Empty
+========================= */
+
+.dashboard-loading,
+.dashboard-error,
+.dashboard-empty {
+  padding: 40px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.dashboard-loading {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dashboard-error h3,
+.dashboard-empty h3 {
+  margin: 12px 0 6px;
+  color: #0f172a;
+}
+
+.dashboard-error p,
+.dashboard-empty p {
+  margin: 0;
+  color: #64748b;
+  font-size: 14px;
+}
+
+.dashboard-error button {
+  margin-top: 18px;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.dashboard-error button:hover {
+  background: #1d4ed8;
+}
+
+/* =========================
+   Recent Shipments
+========================= */
+
+.dashboard-section {
+  margin-top: 24px;
+  padding: 22px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-sizing: border-box;
+}
+
+.dashboard-section-header h2 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 18px;
+}
+
+.dashboard-section-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dashboard-shipment-list {
+  margin-top: 18px;
+}
+
+.dashboard-shipment-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dashboard-shipment-item:last-child {
+  border-bottom: none;
+}
+
+.dashboard-shipment-item strong {
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.dashboard-shipment-item p {
+  margin: 5px 0 0;
+  color: #64748b;
+  font-size: 13px;
+}
+
+/* =========================
+   Status Badges
+========================= */
+
+.shipment-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: fit-content;
+  padding: 5px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-created {
+  background: #dbeafe;
+  color: #2563eb;
+}
+
+.status-assigned {
+  background: #ede9fe;
+  color: #7c3aed;
+}
+
+.status-picked_up {
+  background: #ffedd5;
+  color: #ea580c;
+}
+
+.status-out_for_delivery {
+  background: #fef3c7;
+  color: #d97706;
+}
+
+.status-delivered {
+  background: #dcfce7;
+  color: #16a34a;
+}
+
+.status-attempt_failed {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status-cancelled {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status-returned {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+/* =========================
+   Tablet
+========================= */
+
+@media (max-width: 1100px) {
+  .stats-grid,
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =========================
+   Mobile
+========================= */
+
+@media (max-width: 768px) {
+  .dashboard-welcome h1 {
+    font-size: 21px;
+  }
+
+  .stats-grid,
+  .dashboard-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .stat-card,
+  .dashboard-stat-card {
+    padding: 15px;
+    gap: 10px;
+  }
+
+  .stat-icon,
+  .dashboard-stat-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .stat-info h2,
+  .dashboard-stat-card h2 {
+    font-size: 20px;
+  }
+
+  .dashboard-section {
+    padding: 18px;
+  }
+}
+
+/* =========================
+   Small Mobile
+========================= */
+
+@media (max-width: 480px) {
+  .dashboard-welcome {
+    margin-bottom: 18px;
+  }
+
+  .dashboard-welcome h1 {
+    font-size: 19px;
+  }
+
+  .dashboard-welcome p {
+    font-size: 13px;
+  }
+
+  .stats-grid,
+  .dashboard-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-card,
+  .dashboard-stat-card {
+    width: 100%;
+  }
+
+  .dashboard-placeholder {
+    min-height: 200px;
+    padding: 20px;
+  }
+
+  .dashboard-section {
+    margin-top: 18px;
+    padding: 16px;
+  }
+
+  .dashboard-shipment-item {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .shipment-status {
+    font-size: 10px;
+  }
+}

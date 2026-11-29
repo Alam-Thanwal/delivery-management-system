@@ -1,4 +1,3 @@
-
 const express = require("express");
 
 const {
@@ -21,7 +20,9 @@ const upload = require("../config/multer");
 
 const router = express.Router();
 
-// Delivery rider: My Shipments
+// ========================================
+// Delivery Rider: My Shipments
+// ========================================
 router.get(
   "/my-shipments",
   protect,
@@ -29,7 +30,10 @@ router.get(
   getMyShipments
 );
 
-// Admin: COD Summary (must be before /:awbNumber)
+// ========================================
+// Admin: COD Summary
+// Must be before /:awbNumber
+// ========================================
 router.get(
   "/cod-summary",
   protect,
@@ -37,7 +41,9 @@ router.get(
   getCODSummary
 );
 
-// Delivery rider: Update status
+// ========================================
+// Delivery Rider: Update Status
+// ========================================
 router.patch(
   "/:awbNumber/delivery-status",
   protect,
@@ -45,7 +51,9 @@ router.patch(
   updateDeliveryStatus
 );
 
-// Delivery rider: Upload POD
+// ========================================
+// Delivery Rider: Upload POD
+// ========================================
 router.patch(
   "/:awbNumber/pod",
   protect,
@@ -54,7 +62,9 @@ router.patch(
   uploadPOD
 );
 
-// Delivery rider: Collect COD
+// ========================================
+// Delivery Rider: Collect COD
+// ========================================
 router.patch(
   "/:awbNumber/cod-collection",
   protect,
@@ -62,7 +72,9 @@ router.patch(
   collectCOD
 );
 
-// Admin: Create shipment
+// ========================================
+// Admin: Create Shipment
+// ========================================
 router.post(
   "/",
   protect,
@@ -70,7 +82,9 @@ router.post(
   createShipment
 );
 
-// Admin: Get all shipments
+// ========================================
+// Admin: Get All Shipments
+// ========================================
 router.get(
   "/",
   protect,
@@ -78,7 +92,9 @@ router.get(
   getShipments
 );
 
-// Admin: Update shipment status
+// ========================================
+// Admin: Update Shipment Status
+// ========================================
 router.patch(
   "/:awbNumber/status",
   protect,
@@ -86,7 +102,9 @@ router.patch(
   updateShipmentStatus
 );
 
-// Admin: Assign rider
+// ========================================
+// Admin: Assign Rider
+// ========================================
 router.patch(
   "/:awbNumber/assign",
   protect,
@@ -94,7 +112,20 @@ router.patch(
   assignRider
 );
 
-// Admin: Get shipment by AWB (keep last)
+// ========================================
+// Delivery Rider: Get Assigned Shipment
+// ========================================
+router.get(
+  "/:awbNumber/delivery-details",
+  protect,
+  authorizeRoles("delivery"),
+  getShipmentByAwb
+);
+
+// ========================================
+// Admin: Get Shipment By AWB
+// Keep this after specific routes
+// ========================================
 router.get(
   "/:awbNumber",
   protect,
@@ -102,7 +133,9 @@ router.get(
   getShipmentByAwb
 );
 
-// Admin: Edit shipment
+// ========================================
+// Admin: Edit Shipment
+// ========================================
 router.patch(
   "/:awbNumber",
   protect,

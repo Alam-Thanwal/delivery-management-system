@@ -1,0 +1,176 @@
+.dashboard-layout {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  /* border: 5px solid red; */
+  background: #f1f5f9;
+  overflow: hidden;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.dashboard-sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  height: 100vh;
+  background: #0f172a;
+  z-index: 100;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dashboard-sidebar .sidebar {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* =========================
+   MAIN AREA
+========================= */
+
+.dashboard-main {
+  flex: 1;
+  min-width: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 28px;
+  min-width: 0;
+}
+
+/* =========================
+   CLOSE SIDEBAR
+========================= */
+
+.close-sidebar-button {
+  display: none;
+}
+
+/* =========================
+   OVERLAY
+========================= */
+
+.sidebar-overlay {
+  display: none;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+.dashboard-sidebar::-webkit-scrollbar,
+.dashboard-main::-webkit-scrollbar {
+  width: 7px;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-track,
+.dashboard-main::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb,
+.dashboard-main::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: #64748b;
+}
+
+.dashboard-sidebar::-webkit-scrollbar-thumb:hover,
+.dashboard-main::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================
+   TABLET + MOBILE
+========================= */
+
+@media (max-width: 768px) {
+  .dashboard-layout {
+    height: 100dvh;
+  }
+
+  .dashboard-sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100dvh;
+    min-height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    z-index: 1001;
+    overflow-y: auto;
+  }
+
+  .dashboard-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .dashboard-sidebar .sidebar {
+    min-height: 100%;
+  }
+
+  .dashboard-main {
+    width: 100%;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .close-sidebar-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: #1e293b;
+    color: white;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s ease;
+    z-index: 1000;
+  }
+
+  .sidebar-overlay.show {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .dashboard-content {
+    padding: 18px 14px;
+  }
+}
+
+/* =========================
+   SMALL MOBILE
+========================= */
+
+@media (max-width: 380px) {
+  .dashboard-sidebar {
+    width: min(280px, 85vw);
+  }
+
+  .dashboard-content {
+    padding: 14px 10px;
+  }
+}
